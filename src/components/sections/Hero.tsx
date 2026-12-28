@@ -8,7 +8,7 @@ export function Hero({ dict }: { dict: Dictionary["hero"] }) {
   return (
     <Section contentClassName="pt-14 pb-20 md:pt-20 md:pb-28">
       <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-7">
+        <div className="@container lg:col-span-7">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-mist-500">{dict.eyebrow}</p>
           </Reveal>
@@ -18,7 +18,8 @@ export function Hero({ dict }: { dict: Dictionary["hero"] }) {
             </p>
           </Reveal>
           <Reveal delay={100}>
-            <h1 className="mt-3 break-words font-display text-4xl font-medium uppercase leading-[0.92] tracking-tight sm:text-5xl md:text-7xl lg:text-6xl xl:text-8xl">
+            {/* Sized by the column width, so the longest word always fits on one line. */}
+            <h1 className="mt-3 overflow-x-clip whitespace-nowrap font-display text-[min(12cqi,5.5rem)] font-medium uppercase leading-[0.92] tracking-tight">
               {dict.headline.map((line, index) => (
                 <DecryptText key={line} text={line} delay={index * 120} className="block" />
               ))}
