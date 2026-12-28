@@ -5,7 +5,10 @@ interface ContactPayload {
   email?: unknown;
   company?: unknown;
   message?: unknown;
+  website?: unknown;
 }
+
+const LIMITS = { name: 100, email: 200, company: 150, message: 500 };
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
@@ -21,13 +24,30 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
-  const { name, email, company, message } = body;
+  if (typeof body !== "object" || body === null) {
+    return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
+  }
+
+  const { name, email, company, message, website } = body;
+
+  // Hidden field that people never see: only bots fill it in. Pretend it worked.
+  if (isNonEmptyString(website)) {
+    return Response.json({ ok: true, delivered: true });
+  }
 
   if (!isNonEmptyString(name) || !isNonEmptyString(email) || !isNonEmptyString(message)) {
     return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
   if (!EMAIL_PATTERN.test(email)) {
     return Response.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  }
+  if (
+    name.length > LIMITS.name ||
+    email.length > LIMITS.email ||
+    message.length > LIMITS.message ||
+    (isNonEmptyString(company) && company.length > LIMITS.company)
+  ) {
+    return Response.json({ ok: false, error: "too_long" }, { status: 400 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -50,10 +70,15 @@ export async function POST(request: Request) {
         from: "Portfolio <onboarding@resend.dev>",
         to: RESUME_EMAIL,
         reply_to: email,
-        subject: `Portfolio contact: ${name}`,
+        subject: `Portfolio contact: ${name.replace(/\s+/g, " ").trim()}`,
         text: `${companyLine}Name: ${name}\nEmail: ${email}\n\n${message}`,
       }),
+      signal: AbortSignal.timeout(10_000),
     });
+
+    if (!resendResponse.ok) {
+      console.error("Contact email refused by Resend:", resendResponse.status);
+    }
 
     return Response.json({ ok: true, delivered: resendResponse.ok });
   } catch {

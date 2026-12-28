@@ -26,6 +26,7 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
     const email = String(formData.get("email") ?? "");
     const company = String(formData.get("company") ?? "");
     const messageValue = String(formData.get("message") ?? "");
+    const website = String(formData.get("website") ?? "");
 
     setStatus("sending");
 
@@ -33,7 +34,7 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, message: messageValue }),
+        body: JSON.stringify({ name, email, company, message: messageValue, website }),
       });
 
       if (!response.ok) throw new Error("request failed");
@@ -104,12 +105,16 @@ export function Contact({ dict }: { dict: Dictionary["contact"] }) {
 
         <Reveal delay={100} className="lg:col-span-7">
           <form onSubmit={handleSubmit} className="border border-paper/15">
+            {/* Trap for bots: hidden from people and from screen readers. */}
+            <div className="hidden" aria-hidden>
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="grid grid-cols-1 divide-y divide-paper/15 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-              <Field label={dict.form.name} name="name" autoComplete="name" required />
-              <Field label={dict.form.email} name="email" type="email" autoComplete="email" required />
+              <Field label={dict.form.name} name="name" autoComplete="name" maxLength={100} required />
+              <Field label={dict.form.email} name="email" type="email" autoComplete="email" maxLength={200} required />
             </div>
             <div className="border-t border-paper/15">
-              <Field label={dict.form.company} name="company" autoComplete="organization" />
+              <Field label={dict.form.company} name="company" autoComplete="organization" maxLength={150} />
             </div>
             <div className="border-t border-paper/15 p-5">
               <div className="flex items-center justify-between">
@@ -170,12 +175,14 @@ function Field({
   type = "text",
   required,
   autoComplete,
+  maxLength,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   autoComplete?: string;
+  maxLength?: number;
 }) {
   return (
     <div className="p-5">
@@ -189,6 +196,7 @@ function Field({
         type={type}
         required={required}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         className="mt-2 w-full bg-transparent font-sans text-sm text-paper outline-none transition-colors focus:bg-paper/5 placeholder:text-paper/30"
       />
     </div>
