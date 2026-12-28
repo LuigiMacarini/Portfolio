@@ -130,6 +130,21 @@
         "tags": ["React", "React Native", "REST APIs", "Git"]
       },
       {
+        "company": "Barbly",
+        "role": "Full Stack Architecture and Development",
+        "location": "Araranguá, SC",
+        "range": "2026 → IN DEVELOPMENT",
+        "status": "IN DEVELOPMENT",
+        "active": true,
+        "bullets": [
+          "SaaS for barbershops: scheduling, tabs, cash register, stock and commissions in a single web system.",
+          "WhatsApp integration for appointment reminders and one-time code (OTP) login.",
+          "Development of the API, the database and the customer and staff web apps.",
+          "Automated deployment, hosted on AWS and Vercel."
+        ],
+        "tags": ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp", "AWS"]
+      },
+      {
         "company": "Luma",
         "role": "Full Stack Architecture and Development",
         "location": "Remote",
@@ -148,8 +163,19 @@
   "projects": {
     "eyebrow": "/05 · PROJECTS",
     "heading": ["FEATURED", "PROJECTS"],
-    "labels": { "problem": "PROBLEM", "solution": "SOLUTION", "challenge": "CHALLENGE", "github": "GITHUB", "live": "VIEW LIVE", "soon": "COMING SOON" },
+    "labels": { "problem": "PROBLEM", "solution": "SOLUTION", "challenge": "CHALLENGE", "github": "GITHUB", "private": "PRIVATE REPOSITORY", "live": "VIEW LIVE", "soon": "COMING SOON" },
     "items": [
+      {
+        "name": "BARBLY",
+        "status": "IN DEVELOPMENT",
+        "active": true,
+        "subtitle": "Management SaaS for barbershops",
+        "problem": "Scheduling, tabs, cash register and commissions tend to be scattered across notebooks, spreadsheets and WhatsApp chats.",
+        "solution": "Web system that brings together online booking, tabs, cash register, stock and commissions, with WhatsApp reminders and passwordless login by one-time code (OTP).",
+        "challenge": "Serving many barbershops on the same system while keeping each one's data isolated and the schedule free of double bookings.",
+        "tags": ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp", "OTP", "AWS"],
+        "links": { "github": "", "live": "" }
+      },
       {
         "name": "LUMA",
         "status": "IN DEVELOPMENT",

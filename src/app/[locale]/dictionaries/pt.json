@@ -131,6 +131,21 @@
         
       },
       {
+        "company": "Barbly",
+        "role": "Arquitetura e Desenvolvimento Full Stack",
+        "location": "Araranguá, SC",
+        "range": "2026 → EM DESENVOLVIMENTO",
+        "status": "EM DESENVOLVIMENTO",
+        "active": true,
+        "bullets": [
+          "SaaS para barbearias: agenda, comanda, caixa, estoque e comissões em um só sistema web.",
+          "Integração com WhatsApp para lembretes de horário e login por código de uso único (OTP).",
+          "Desenvolvimento da API, do banco de dados e dos apps web de cliente e equipe.",
+          "Deploy automatizado com hospedagem na AWS e na Vercel."
+        ],
+        "tags": ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp", "AWS"]
+      },
+      {
         "company": "Luma",
         "role": "Arquitetura e Desenvolvimento Full Stack",
         "location": "Remoto",
@@ -149,8 +164,19 @@
   "projects": {
     "eyebrow": "/05 · PROJETOS",
     "heading": ["PROJETOS EM", "DESTAQUE"],
-    "labels": { "problem": "PROBLEMA", "solution": "SOLUÇÃO", "challenge": "DESAFIO", "github": "GITHUB", "live": "VER AO VIVO", "soon": "EM BREVE" },
+    "labels": { "problem": "PROBLEMA", "solution": "SOLUÇÃO", "challenge": "DESAFIO", "github": "GITHUB", "private": "REPOSITÓRIO PRIVADO", "live": "VER AO VIVO", "soon": "EM BREVE" },
     "items": [
+      {
+        "name": "BARBLY",
+        "status": "EM DESENVOLVIMENTO",
+        "active": true,
+        "subtitle": "SaaS de gestão para barbearias",
+        "problem": "Agenda, comanda, caixa e comissão costumam ficar espalhados entre caderno, planilha e conversa de WhatsApp.",
+        "solution": "Sistema web que reúne agendamento online, comanda, caixa, estoque e comissões, com lembretes pelo WhatsApp e login por código de uso único (OTP), sem senha.",
+        "challenge": "Atender várias barbearias no mesmo sistema, mantendo os dados de cada uma isolados e a agenda sem conflito de horário.",
+        "tags": ["Next.js", "React", "TypeScript", "NestJS", "PostgreSQL", "WhatsApp", "OTP", "AWS"],
+        "links": { "github": "", "live": "" }
+      },
       {
         "name": "LUMA",
         "status": "EM DESENVOLVIMENTO",
